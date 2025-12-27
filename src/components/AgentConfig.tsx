@@ -151,7 +151,7 @@ export default function AgentConfig({ agents: initialAgents, isOpen, onClose }: 
         setAgents(agents.filter(a => a.id !== id));
     };
 
-    const updateAgent = (id: string, field: keyof Agent, value: any) => {
+    const updateAgent = (id: string, field: keyof Agent, value: Agent[keyof Agent]) => {
         setAgents(agents.map(a => a.id === id ? { ...a, [field]: value } : a));
     };
 
@@ -432,7 +432,7 @@ export default function AgentConfig({ agents: initialAgents, isOpen, onClose }: 
                                     <Wand2 size={24} />
                                 </div>
                                 <h3 className="text-lg font-bold text-gray-800">Generate Agent Persona</h3>
-                                <p className="text-sm text-gray-500">Describe the character you want (e.g., "A sarcastic robot," "A wise old wizard," "A cyberpunk hacker").</p>
+                                <p className="text-sm text-gray-500">Describe the character you want (e.g., &quot;A sarcastic robot,&quot; &quot;A wise old wizard,&quot; &quot;A cyberpunk hacker&quot;).</p>
                             </div>
                             <textarea
                                 className="w-full p-3 border rounded-xl text-gray-900 focus:ring-2 focus:ring-purple-500 outline-none h-24 resize-none"
@@ -471,7 +471,7 @@ export default function AgentConfig({ agents: initialAgents, isOpen, onClose }: 
                                     <Sparkles size={24} />
                                 </div>
                                 <h3 className="text-lg font-bold text-gray-800">Edit Agent with AI</h3>
-                                <p className="text-sm text-gray-500">Describe how you want to modify <strong>{agents.find(a => a.id === editingAgentId)?.name}</strong> (e.g., "Make more sarcastic", "Add Thai language", "Change to a pirate personality").</p>
+                                <p className="text-sm text-gray-500">Describe how you want to modify <strong>{agents.find(a => a.id === editingAgentId)?.name}</strong> (e.g., &quot;Make more sarcastic&quot;, &quot;Add Thai language&quot;, &quot;Change to a pirate personality&quot;).</p>
                             </div>
                             <textarea
                                 className="w-full p-3 border rounded-xl text-gray-900 focus:ring-2 focus:ring-purple-500 outline-none h-24 resize-none"

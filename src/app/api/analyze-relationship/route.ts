@@ -18,8 +18,9 @@ export async function POST(req: Request) {
     else throw new Error("No API key found.");
 
     // Build conversation context - only messages involving User
+    interface MessageLike { senderId: string; content: string }
     const userMessages = recentMessages
-        .filter((m: any) => m.senderId.startsWith('user'))
+        .filter((m: MessageLike) => m.senderId.startsWith('user'))
         .slice(-3);
 
     if (userMessages.length === 0) {
@@ -33,7 +34,7 @@ export async function POST(req: Request) {
 
     const conversationContext = recentMessages
         .slice(-5)
-        .map((m: any) => {
+        .map((m: MessageLike) => {
             const isUser = m.senderId.startsWith('user');
             const isThisAgent = m.senderId === agentId;
             const sender = isUser ? 'User' : (isThisAgent ? agentName : 'Other Agent');

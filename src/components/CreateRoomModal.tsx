@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Agent, WorldSetting } from '@/lib/types';
+import { Agent } from '@/lib/types';
 import { Plus, X } from 'lucide-react';
 import { createRoom } from '@/app/actions';
 import { DEFAULT_WORLD_SETTING } from '@/lib/constants';
@@ -106,8 +106,8 @@ export default function CreateRoomModal({
                                 <label
                                     key={agent.id}
                                     className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all ${selectedAgentIds.includes(agent.id)
-                                            ? 'bg-purple-100 border-2 border-purple-300'
-                                            : 'bg-gray-50 border-2 border-transparent hover:bg-gray-100'
+                                        ? 'bg-purple-100 border-2 border-purple-300'
+                                        : 'bg-gray-50 border-2 border-transparent hover:bg-gray-100'
                                         }`}
                                 >
                                     <input

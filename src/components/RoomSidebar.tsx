@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Room, Agent } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { Plus, Trash2, MessageSquare, Users } from 'lucide-react';
+import { Plus, Trash2, MessageSquare } from 'lucide-react';
 import { deleteRoom } from '@/app/actions';
 
 type RoomSidebarProps = {

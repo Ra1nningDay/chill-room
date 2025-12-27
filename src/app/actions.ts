@@ -3,7 +3,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { Message, Agent, WorldSetting, Room, UserPersona } from '@/lib/types';
-import { DEFAULT_AGENTS, DEFAULT_WORLD_SETTING, INITIAL_TOPIC } from '@/lib/constants';
+import { DEFAULT_AGENTS, DEFAULT_WORLD_SETTING } from '@/lib/constants';
 import { generateObject } from 'ai';
 import { z } from 'zod';
 import { google } from '@ai-sdk/google';

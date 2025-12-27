@@ -1,15 +1,12 @@
 import { google } from '@ai-sdk/google';
 import { openai } from '@ai-sdk/openai';
-import { streamText, tool, type LanguageModel } from 'ai';
-import { Agent, WorldSetting, UserPersona } from '@/lib/types';
-
-import { z } from 'zod';
-import { addAgentMemory } from '@/app/actions';
+import { streamText, type LanguageModel } from 'ai';
+import { Agent, WorldSetting, UserPersona, Message } from '@/lib/types';
 
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-    const { messages, agent, worldSetting, allAgents, userPersona }: { messages: any[]; agent: Agent; worldSetting: WorldSetting, allAgents?: Agent[], userPersona?: UserPersona } = await req.json();
+    const { messages, agent, worldSetting, allAgents, userPersona }: { messages: Message[]; agent: Agent; worldSetting: WorldSetting, allAgents?: Agent[], userPersona?: UserPersona } = await req.json();
 
     if (!agent) {
         return new Response('Agent profile required', { status: 400 });
@@ -136,14 +133,15 @@ Status: ${relationshipDesc}
 Speaking Style: ${speakingStyle}`;
 
     // Find agent's own previous messages to prevent repetition
-    const myPreviousMessages = messages
-        .filter((m: any) => m.role === 'assistant')
+    interface ChatMessage { role?: string; content: string }
+    const myPreviousMessages = (messages as ChatMessage[])
+        .filter((m) => m.role === 'assistant')
         .slice(-3) // Last 3 messages from this agent
-        .map((m: any) => m.content)
-        .filter((c: string) => c && c.trim().length > 0);
+        .map((m) => m.content)
+        .filter((c) => c && c.trim().length > 0);
 
     if (myPreviousMessages.length > 0) {
-        systemPrompt += `\n\n⚠️ YOUR PREVIOUS MESSAGES (DO NOT REPEAT THESE):\n${myPreviousMessages.map((m: string, i: number) => `${i + 1}. "${m.substring(0, 100)}..."`).join('\n')}`;
+        systemPrompt += `\n\n⚠️ YOUR PREVIOUS MESSAGES (DO NOT REPEAT THESE):\n${myPreviousMessages.map((m, i) => `${i + 1}. "${m.substring(0, 100)}..."`).join('\n')}`;
     }
 
     systemPrompt += `\n\nInstructions:
@@ -191,7 +189,8 @@ Speaking Style: ${speakingStyle}`;
     const result = streamText({
         model: model as LanguageModel,
         system: systemPrompt,
-        messages: messages as any,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        messages: messages as unknown as any,
         // NOTE: Tools temporarily disabled due to OpenAI API schema compatibility issue with GPT-5.x
         // TODO: Re-enable with proper JSON Schema format
     });

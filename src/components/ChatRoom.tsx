@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Agent, Message, WorldSetting, Room, UserPersona } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { Play, Pause, Send, User, Settings, MapPin, ChevronDown, ChevronUp, Globe, Clock, Sparkles, MessageCircle, X } from 'lucide-react';
+import { Play, Pause, Send, User, Settings, MapPin, ChevronDown, ChevronUp, Globe, Clock, Sparkles, MessageCircle } from 'lucide-react';
 import { saveRoomMessage, updateRoom, clearRoomChatHistory, updateAgentRelationship } from '@/app/actions';
 import AgentConfig from './AgentConfig';
-import { DEFAULT_WORLD_SETTING } from '@/lib/constants';
 
 type ChatRoomProps = {
     roomId: string;
@@ -93,6 +92,11 @@ export default function ChatRoom({ roomId, room, agents, allAgents, initialMessa
     };
 
     // Main Loop Trigger
+    const triggerNextAgentCallback = useCallback(async () => {
+        await triggerNextAgent();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [agents, agentRelationships, messages, roomId, silenceCount, userPersona, worldSetting]);
+
     useEffect(() => {
         if (!isLooping || isProcessing) return;
 
@@ -104,11 +108,11 @@ export default function ChatRoom({ roomId, room, agents, allAgents, initialMessa
 
         const delay = Math.floor(Math.random() * (7000 - 3000 + 1)) + 3000;
         const timer = setTimeout(async () => {
-            await triggerNextAgent();
+            await triggerNextAgentCallback();
         }, delay);
 
         return () => clearTimeout(timer);
-    }, [isLooping, messages, isProcessing]);
+    }, [isLooping, messages, isProcessing, triggerNextAgentCallback]);
 
     const triggerNextAgent = async () => {
         setIsProcessing(true);

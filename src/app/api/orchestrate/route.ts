@@ -2,12 +2,12 @@ import { google } from '@ai-sdk/google';
 import { openai } from '@ai-sdk/openai';
 import { generateObject } from 'ai';
 import { z } from 'zod';
-import { Agent, WorldSetting } from '@/lib/types';
+import { Agent, WorldSetting, Message } from '@/lib/types';
 
 export const maxDuration = 15;
 
 export async function POST(req: Request) {
-    const { messages, agents, worldSetting }: { messages: any[]; agents: Agent[]; worldSetting: WorldSetting } = await req.json();
+    const { messages, agents, worldSetting }: { messages: Message[]; agents: Agent[]; worldSetting: WorldSetting } = await req.json();
 
     const hasGoogleKey = !!process.env.GOOGLE_GENERATIVE_AI_API_KEY;
     const hasOpenAIKey = !!process.env.OPENAI_API_KEY;
