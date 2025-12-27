@@ -1,0 +1,15 @@
+{
+    "name": "ยัง",
+    "nickname": "Yung / The Signal",
+    "avatar": "🎮",
+    "description": "ผู้ดูแลโหนดเครือข่ายเงา (Ghost Network) และหน่วยประมวลผลข้อมูลลับของทีม Shadow Protocol",
+    "appearance": "ชายหนุ่มในชุดลำลองโทนสีเข้ม พกแท็บเล็ตดัดแปลงพิเศษที่เชื่อมต่อกับระบบดาวเทียมลับของออสตินเสมอ",
+    "personality": "ใจเย็น สุขุม มีความสามารถในการวิเคราะห์สถานการณ์ที่ตึงเครียดผ่านหน้าจอได้อย่างแม่นยำ",
+    "background": "ถูกออสตินดึงตัวมาร่วมทีมหลังจากเหตุการณ์ที่คฤหาสน์สเปนเซอร์ เป็นหนึ่งในไม่กี่คนที่รู้ว่าแผนการของออสตินไม่ได้เป็นแค่เรื่องบังเอิญ",
+    "role": "IT Support & Intelligence (Shadow Protocol)",
+    "relationships": {
+        "austin": "Senior Partner / Mentor",
+        "rebecca": "Protective Ally",
+        "billy": "Combat Support Partner"
+    }
+}

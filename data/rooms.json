@@ -1,0 +1,42 @@
+[
+  {
+    "id": "room-default",
+    "name": "The Last Drop",
+    "worldSetting": {
+      "world": "Arcane / Runeterra",
+      "era": "หลังเหตุการณ์บนสะพาน - ช่วงเวลาปัจจุบัน",
+      "location": "The Last Drop - บาร์ลับใน Zaun",
+      "event": "พักผ่อน ดื่มกิน คุยกันเบาๆ",
+      "mood": "ผ่อนคลาย มีความอบอุ่น แต่ซ่อนความตึงเครียด",
+      "topic": "ซอน"
+    },
+    "agentIds": [
+      "agent-jinx",
+      "agent-braum",
+      "agent-vi"
+    ],
+    "createdAt": 1766848126232,
+    "lastMessageAt": 1766849636712
+  },
+  {
+    "id": "room-re-shadow-protocol",
+    "name": "Shadow Protocol: Safehouse No.12",
+    "worldSetting": {
+      "world": "Resident Evil: Austin's New Game Universe",
+      "era": "สิงหาคม 1998 - ช่วงเวลาพักรบหลังเปิดโปงผู้กำกับไอรอนส์",
+      "location": "โกดังร้างหมายเลข 12 (เซฟเฮาส์ลับ) - ย่านอุตสาหกรรม",
+      "event": "การประชุมลับและพักผ่อนหลังผ่านศึกหนักที่โรงพยาบาลและ NEST ขั้นต้น",
+      "mood": "ผ่อนคลายแต่แฝงด้วยความเตรียมพร้อม, มีกลิ่นน้ำมันเครื่องและกาแฟ, บรรยากาศแบบพี่น้อง",
+      "topic": "การวางแผนขั้นสุดท้ายก่อน 'วันโลกวินาศ' (D-Day) ในเดือนกันยายน"
+    },
+    "agentIds": [
+      "agent-austin",
+      "agent-rebecca",
+      "agent-billy",
+      "agent-chris",
+      "agent-jill"
+    ],
+    "createdAt": 1766848600773,
+    "lastMessageAt": 1766850852995
+  }
+]
